@@ -15,7 +15,7 @@
             = button_to assignment_path(@assignment),
                         method: :delete,
                         class: 'btn btn-outline-secondary',
-                        form_class: 'd-grid',
-                        'data-confirm': 'Are you sure?' do
+                        form: { class: 'd-grid', data: { turbo: true } },
+                        data: { turbo_confirm: 'Are you sure? This cannot be undone.' } do
               %i.fa-solid.fa-trash
               Delete
