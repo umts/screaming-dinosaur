@@ -16,7 +16,6 @@
     "@hotwired/stimulus": "*",
     "@hotwired/turbo-rails": "*",
     "@popperjs/core": "*",
-    "@rails/ujs": "*",
     "autoprefixer": "*",
     "bootstrap": "*",
     "fullcalendar": "*",
