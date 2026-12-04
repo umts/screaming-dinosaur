@@ -26,6 +26,7 @@ gem 'rails', '~> 8.1.3'
 gem 'stimulus-rails'
 gem 'thruster', require: false
 gem 'trilogy'
+gem 'turbo-rails'
 
 group :production do
   gem 'exception_notification'
