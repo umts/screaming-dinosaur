@@ -16,11 +16,11 @@ PreCommit:
   OxFmt:
     enabled: true
     required_executable: npx
-    command: ["npx", "oxfmt"]
+    command: ["npx", "--silent", "oxfmt"]
   OxLint:
     enabled: true
     required_executable: npx
-    command: ["npx", "oxlint"]
+    command: ["npx", "--silent", "oxlint"]
   RuboCop:
     enabled: true
     required_executable: bundle
@@ -28,7 +28,7 @@ PreCommit:
   Stylelint:
     enabled: true
     required_executable: npx
-    command: ["npx", "stylelint"]
+    command: ["npx", "--silent", "stylelint"]
 PrePush:
   Brakeman:
     enabled: true
