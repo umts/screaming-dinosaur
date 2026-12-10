@@ -8,13 +8,13 @@
     "deploy": "twilio-run deploy"
   },
   "dependencies": {
-    "@twilio/runtime-handler": "2.0.1",
+    "@twilio/runtime-handler": "2.1.2",
     "twilio": "4.23.0"
   },
   "devDependencies": {
-    "twilio-run": "^5.0.1"
+    "twilio-run": "^6.0.0"
   },
   "engines": {
-    "node": "22"
+    "node": "24"
   }
 }

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 source 'https://rubygems.org'
-ruby '3.4.10'
+ruby '4.0.10'
 
 gem 'action_policy'
 gem 'bootsnap', require: false
@@ -26,6 +26,7 @@ gem 'rails', '~> 8.1.3'
 gem 'stimulus-rails'
 gem 'thruster', require: false
 gem 'trilogy'
+gem 'turbo-rails'
 gem 'umts-brand', '0.0.0.pre.dev', github: 'umts/brand', branch: 'main'
 
 group :production do

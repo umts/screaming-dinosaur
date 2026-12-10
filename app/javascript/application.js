@@ -1,4 +1,4 @@
-import Rails from "@rails/ujs";
+import "@hotwired/turbo-rails";
 import "./controllers/index.js";
 
-Rails.start();
+Turbo.session.drive = false;
