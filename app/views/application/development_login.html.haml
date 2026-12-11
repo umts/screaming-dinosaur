@@ -7,17 +7,18 @@
   }.compact_blank!
 = render layout: 'umts/brand/resource' do |resource|
   - resource.heading 'Development Login'
-  .card.mb-3
-    .card-header Azure
-    .card-body
-      .d-grid
-        = button_to 'Log in with Azure', '/auth/entra_id', class: 'btn btn-primary', form_class: 'd-grid'
-  - user_classes.each do |name, users|
+  - resource.body do
     .card.mb-3
-      .card-header= name
+      .card-header Azure
       .card-body
-        = form_with url: '/auth/developer/callback', method: :get do |f|
-          .input-group
-            = f.collection_select :uid, users, :entra_uid, :full_name,
-                                  { include_blank: false }, class: 'form-select', 'data-controller': 'tom-select'
-            = f.submit 'Log in', class: 'btn btn-primary'
+        .d-grid
+          = button_to 'Log in with Azure', '/auth/entra_id', class: 'btn btn-primary', form_class: 'd-grid'
+    - user_classes.each do |name, users|
+      .card.mb-3
+        .card-header= name
+        .card-body
+          = form_with url: '/auth/developer/callback', method: :get do |f|
+            .input-group
+              = f.collection_select :uid, users, :entra_uid, :full_name,
+                                    { include_blank: false }, class: 'form-select', 'data-controller': 'tom-select'
+              = f.submit 'Log in', class: 'btn btn-primary'

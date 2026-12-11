@@ -2,4 +2,5 @@
   user = local_assigns[:user]
 = render layout: 'umts/brand/resource' do |resource|
   - resource.heading user.full_name
-  = yield
+  - resource.body do
+    = yield
