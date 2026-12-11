@@ -1,2 +1,3 @@
-= render layout: 'umts/brand/tabbed', locals: { heading: 'Users' } do
+= render layout: 'umts/brand/resource' do |resource|
+  - resource.heading 'Users'
   = yield

@@ -5,7 +5,8 @@
     'Roster Users' => User.joins(:memberships).where(admin: false, memberships: { admin: false }).distinct,
     'New Users' => User.where.missing(:memberships).where(admin: false).distinct
   }.compact_blank!
-= render layout: 'umts/brand/tabbed', locals: { heading: 'Development Login' } do
+= render layout: 'umts/brand/resource' do |resource|
+  - resource.heading 'Development Login'
   .card.mb-3
     .card-header Azure
     .card-body

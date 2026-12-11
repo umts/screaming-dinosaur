@@ -1,4 +1,5 @@
-= render layout: 'umts/brand/tabbed', locals: { heading: 'Register' } do
+= render layout: 'umts/brand/resource' do |resource|
+  - resource.heading 'Register'
   .card.mb-3
     .card-header
       New User

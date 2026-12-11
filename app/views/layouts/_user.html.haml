@@ -1,4 +1,5 @@
 :ruby
   user = local_assigns[:user]
-= render layout: 'umts/brand/tabbed', locals: { heading: user.full_name } do
+= render layout: 'umts/brand/resource' do |resource|
+  - resource.heading user.full_name
   = yield
