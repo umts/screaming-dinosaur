@@ -1,2 +1,4 @@
-= render layout: 'layouts/resource', locals: { heading: 'Rosters' } do
-  = yield
+= render layout: 'umts/brand/resource' do |resource|
+  - resource.heading 'Rosters'
+  - resource.body do
+    = yield

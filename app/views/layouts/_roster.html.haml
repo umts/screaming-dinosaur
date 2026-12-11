@@ -4,8 +4,13 @@
 - nav_items = capture do
   - if allowed_to?(:show?, roster)
     %li.nav-item
-      = link_to roster_path(roster), class: ['nav-link', nav_item == 'assignments' && 'active'] do
+      = link_to roster_path(roster), class: ['nav-link', nav_item == 'overview' && 'active'] do
         %i.fa-solid.fa-calendar
+        Overview
+  - if allowed_to?(:index?, Assignment, context: { roster: })
+    %li.nav-item
+      = link_to roster_assignments_path(roster), class: ['nav-link', nav_item == 'assignments' && 'active'] do
+        %i.fa-solid.fa-list
         Assignments
   - if allowed_to?(:index?, Membership, context: { roster: })
     %li.nav-item
@@ -17,5 +22,8 @@
       = link_to edit_roster_path(roster), class: ['nav-link', nav_item == 'settings' && 'active'] do
         %i.fa-solid.fa-gears
         Settings
-= render layout: 'layouts/resource', locals: { heading: roster.name, nav_expand: 'md', nav_items: } do
-  = yield
+= render layout: 'umts/brand/resource', locals: { nav_expand: 'md' } do |resource|
+  - resource.heading roster.name
+  - resource.nav_items nav_items
+  - resource.body do
+    = yield

@@ -27,6 +27,7 @@ gem 'stimulus-rails'
 gem 'thruster', require: false
 gem 'trilogy'
 gem 'turbo-rails'
+gem 'umts-brand', '0.0.0.pre.dev', github: 'umts/brand', branch: 'main'
 
 group :production do
   gem 'exception_notification'
@@ -51,6 +52,7 @@ group :development do
   gem 'rubocop-factory_bot', require: false
   gem 'rubocop-performance', require: false
   gem 'rubocop-rails', require: false
+  gem 'rubocop-rake', require: false
   gem 'rubocop-rspec', require: false
   gem 'rubocop-rspec_rails', require: false
 end
@@ -59,6 +61,8 @@ group :development, :test do
   gem 'debug'
   gem 'dotenv'
   gem 'factory_bot_rails'
+  gem 'pry'
+  gem 'pry-byebug'
   gem 'rspec-rails'
 end
 
