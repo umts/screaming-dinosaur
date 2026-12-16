@@ -69,7 +69,7 @@ class AssignmentGenerator
       assignments = definitions.map do |definition|
         build_assignments_with_group(definition)
       end.flatten
-      assignments = with_users_assigned_to(assignments) if auto_assign
+      assignments = with_users_assigned_to(assignments) if auto_assign && roster.users.present?
       assignments.each(&:save!)
     end
   end
@@ -100,7 +100,7 @@ class AssignmentGenerator
 
   def user_iterator
     unless @user_iterator
-      @user_iterator = (roster.users.order(:last_name) || [nil]).cycle
+      @user_iterator = roster.users.order(:last_name).cycle
       last_assigned = roster.assignments.order(:end_datetime).last&.user
       if last_assigned && roster.users.include?(last_assigned)
         @user_iterator.next while @user_iterator.peek != last_assigned
