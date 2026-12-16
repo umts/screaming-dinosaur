@@ -58,14 +58,20 @@ class AssignmentGenerator
 
   def perform!
     validate!
-    ActiveRecord::Base.transaction do
-      definitions.each do |definition|
-        generate_assignments_with_group(definition)
-      end
-    end
+    create_assignments
   rescue ActiveRecord::RecordInvalid => e
     errors.merge! e.record.errors
     raise e
+  end
+
+  def create_assignments
+    ActiveRecord::Base.transaction do
+      assignments = definitions.map do |definition|
+        build_assignments_with_group(definition)
+      end.flatten
+      assignments = with_users_assigned_to(assignments) if auto_assign
+      assignments.each(&:save!)
+    end
   end
 
   def selected_weekdays?(definition, date)
@@ -94,9 +100,10 @@ class AssignmentGenerator
 
   def user_iterator
     unless @user_iterator
-      @user_iterator = roster.users.order(:last_name).cycle
-      if roster.assignments.present? && roster.users.include?(roster.assignments.order(:end_datetime).last.user)
-        @user_iterator.next while @user_iterator.peek != roster.assignments.order(:end_datetime).last.user
+      @user_iterator = (roster.users.order(:last_name) || [nil]).cycle
+      last_assigned = roster.assignments.order(:end_datetime).last&.user
+      if last_assigned && roster.users.include?(last_assigned)
+        @user_iterator.next while @user_iterator.peek != last_assigned
         @user_iterator.next
       end
     end
@@ -104,24 +111,25 @@ class AssignmentGenerator
     @user_iterator
   end
 
-  def next_user_for_assignment
-    return nil unless auto_assign && roster.users.present?
-
-    user_iterator.next
+  def with_users_assigned_to(assignments)
+    assignments.each do |assignment|
+      assignment.user = user_iterator.next
+    end
   end
 
-  def generate_assignments_with_group(definition)
+  def build_assignments_with_group(definition)
+    assignments = []
     each_week do |week_start, week_end|
       assignment_group = AssignmentGroup.create!(name: definition.group) if definition.group.present?
 
       (week_start..week_end).select { |date| selected_weekdays?(definition, date) }.each do |date|
-        roster.assignments.create!(
+        assignments << roster.assignments.build(
           end_datetime: end_datetime_for_assignment(date, definition),
           assignment_group:,
-          credits: definition.credits,
-          user: next_user_for_assignment
+          credits: definition.credits
         )
       end
     end
+    assignments
   end
 end
