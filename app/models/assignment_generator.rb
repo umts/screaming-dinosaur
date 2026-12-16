@@ -44,6 +44,10 @@ class AssignmentGenerator
     user_iterator.peek
   end
 
+  def reset_iterator
+    @user_iterator = nil
+  end
+
   private
 
   def definitions_are_valid

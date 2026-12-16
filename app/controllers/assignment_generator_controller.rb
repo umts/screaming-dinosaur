@@ -17,6 +17,7 @@ class AssignmentGeneratorController < ApplicationController
       flash_success_for(Assignment.model_name.human.downcase.pluralize, :create)
       redirect_to roster_path(@assignment_generator.roster, date: @assignment_generator.start_date)
     else
+      @assignment_generator.reset_iterator
       flash_errors_now_for(@assignment_generator)
       render :prompt, status: :unprocessable_content
     end
