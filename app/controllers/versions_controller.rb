@@ -7,7 +7,7 @@ class VersionsController < ApplicationController
     authorize! @version
     # Reify only returns false when the thing didn't exist beforehand.
     if @version.reify
-      @version.reify.save!
+      @version.reify(unversioned_attributes: :preserve).save!
     else
       @version.item.destroy
     end

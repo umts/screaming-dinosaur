@@ -7,14 +7,5 @@ import { application } from "./application"
 import AssignmentCalendarController from "./assignment_calendar_controller"
 application.register("assignment-calendar", AssignmentCalendarController)
 
-import ClipboardController from "./clipboard_controller"
-application.register("clipboard", ClipboardController)
-
 import LoginController from "./login_controller"
 application.register("login", LoginController)
-
-import PopoverController from "./popover_controller"
-application.register("popover", PopoverController)
-
-import TomSelectController from "./tom_select_controller"
-application.register("tom-select", TomSelectController)
