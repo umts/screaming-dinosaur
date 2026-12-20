@@ -1,20 +1,25 @@
 = render layout: 'layouts/roster', locals: { roster: @assignment.roster, nav_item: 'assignments' } do
   .card.mb-3
     .card-header
-      Edit Assignment
+      .d-flex
+        .flex-grow-1 Edit Assignment
+        - if allowed_to?(:prompt?, AssignmentTaker.new(assignment_id: @assignment.id))
+          = link_to take_assignment_path(@assignment), class: 'btn btn-sm nav-link' do
+            %i.fa-solid.fa-hand
+            Take
     .card-body
       = form_with model: @assignment, html: { id: 'assignment-form' } do |f|
         = render partial: 'fields', object: f
       .row.g-3
         .col.d-grid
-          = button_tag type: :submit, form: 'assignment-form', class: 'btn btn-outline-primary' do
+          = button_tag type: :submit, form: 'assignment-form', class: 'btn btn-primary' do
             %i.fa-solid.fa-save
             Save
         - if allowed_to?(:destroy?, @assignment)
           .col.d-grid
             = button_to assignment_path(@assignment),
                         method: :delete,
-                        class: 'btn btn-outline-secondary',
+                        class: 'btn btn-neutral',
                         form: { class: 'd-grid', data: { turbo: true } },
                         data: { turbo_confirm: 'Are you sure? This cannot be undone.' } do
               %i.fa-solid.fa-trash
