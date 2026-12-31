@@ -306,7 +306,7 @@ GEM
       childprocess (>= 5.0.0, < 6)
       iniparse (~> 1.4)
       rexml (>= 3.4.2)
-    paper_trail (17.0.1)
+    paper_trail (17.1.0)
       activerecord (>= 7.1)
       request_store (~> 1.4)
     parallel (2.3.0)
@@ -679,7 +679,7 @@ CHECKSUMS
   omniauth-oauth2 (1.9.0) sha256=ed15f6d9d20991807ce114cc5b9c1453bce3645b64e51c68c90cff5ff153fee8
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   overcommit (0.76.0) sha256=199e992e54c9b5447f2a2f0737e6b1af2a381c4261767249aa88a6e076c27c60
-  paper_trail (17.0.1) sha256=c7cec9ba3b3bfc6de8a54abd972be4197836b8fd1d5fe1b0b87892ed340956da
+  paper_trail (17.1.0) sha256=c7beca9413afacf317bb11582a9f245897971f65cd49e314132737a9e8846721
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   phonelib (0.11.3) sha256=4e7fc1e59fbbf1b0ab6d286d5df6c21d376d4f9ebda558d1b9683c33b9d209d4
